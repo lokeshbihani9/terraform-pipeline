@@ -1,0 +1,43 @@
+pipeline:
+  name: Terraform Plan and Apply
+  identifier: terraform_plan_and_apply
+  projectIdentifier: cd_explore_lokesh
+  orgIdentifier: default
+  tags: {}
+  stages:
+    - stage:
+        name: Terraform
+        identifier: terraform
+        type: Custom
+        spec:
+          execution:
+            steps:
+              - step:
+                  type: TerraformPlan
+                  name: TF Plan
+                  identifier: tf_plan
+                  spec:
+                    configuration:
+                      command: Apply
+                      configFiles:
+                        store:
+                          spec:
+                            connectorRef: <+input>
+                            repoName: <+input>
+                            gitFetchType: Branch
+                            branch: main
+                            folderPath: tf-code
+                          type: Github
+                      secretManagerRef: harnessSecretManager
+                    provisionerIdentifier: tf_demo
+                  timeout: 10m
+              - step:
+                  type: TerraformApply
+                  name: TF Apply
+                  identifier: tf_apply
+                  spec:
+                    configuration:
+                      type: InheritFromPlan
+                    provisionerIdentifier: tf_demo
+                  timeout: 10m
+        tags: {}
