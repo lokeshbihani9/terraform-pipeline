@@ -8,8 +8,7 @@ terraform {
 }
 
 provider "kubernetes" {
-  # Uses in-cluster config when running on the delegate pod
-  config_path = "~/.kube/config"
+  # Uses in-cluster service account credentials automatically
 }
 
 resource "kubernetes_config_map" "example" {
